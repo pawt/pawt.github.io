@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paweł Trybulski — independent developer building thoughtful, useful apps.">
+  <title>Paweł Trybulski</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #faf9f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --secondary: #686866;
+      --border: #e7e4df;
+      --accent: #d85c50;
+      --accent-soft: #f8e6e2;
+      --shadow: 0 18px 48px rgb(61 48 42 / 7%);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #151514;
+        --surface: #1e1e1c;
+        --text: #f5f3ef;
+        --secondary: #aaa8a3;
+        --border: #34332f;
+        --accent: #f0877c;
+        --accent-soft: #3b2522;
+        --shadow: none;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-synthesis: none;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      width: min(100% - 48px, 720px);
+      margin: 0 auto;
+      padding: clamp(88px, 14vw, 160px) 0 72px;
+    }
+
+    header {
+      max-width: 640px;
+      margin-bottom: clamp(88px, 13vw, 144px);
+    }
+
+    .eyebrow {
+      margin: 0 0 22px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-size: clamp(2.7rem, 8vw, 5.2rem);
+      font-weight: 680;
+      letter-spacing: -0.055em;
+      line-height: 0.98;
+    }
+
+    .intro {
+      max-width: 540px;
+      margin: 30px 0 0;
+      color: var(--secondary);
+      font-size: clamp(1.08rem, 2vw, 1.25rem);
+      letter-spacing: -0.012em;
+      line-height: 1.65;
+    }
+
+    section {
+      margin-bottom: 96px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-note {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 0.82rem;
+    }
+
+    .app-card {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .app-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      transform: translateY(-2px);
+    }
+
+    .app-card:focus-visible,
+    .contact:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .app-icon {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f38a78, #d8554c);
+      color: #ffffff;
+      font-size: 1.65rem;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%);
+    }
+
+    .app-copy strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.04rem;
+      letter-spacing: -0.018em;
+    }
+
+    .app-copy span {
+      display: block;
+      color: var(--secondary);
+      font-size: 0.92rem;
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-size: 1.3rem;
+      transition: transform 180ms ease;
+    }
+
+    .app-card:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      color: var(--secondary);
+      font-size: 0.84rem;
+    }
+
+    .contact {
+      color: var(--text);
+      font-weight: 600;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--border);
+    }
+
+    .contact:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    @media (max-width: 560px) {
+      main {
+        width: min(100% - 32px, 720px);
+        padding-top: 72px;
+      }
+
+      header {
+        margin-bottom: 88px;
+      }
+
+      .section-heading,
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .app-card {
+        grid-template-columns: auto 1fr;
+        padding: 20px;
+      }
+
+      .arrow {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Paweł Trybulski</p>
+      <h1>Small apps.<br>Clear purpose.</h1>
+      <p class="intro">Independent developer building thoughtful, useful software with respect for your time and privacy.</p>
+    </header>
+
+    <section aria-labelledby="apps-heading">
+      <div class="section-heading">
+        <h2 id="apps-heading">Apps</h2>
+        <p class="section-note">More in the works.</p>
+      </div>
+
+      <a class="app-card" href="stop_wasting_your_life/">
+        <span class="app-icon" aria-hidden="true">⌛</span>
+        <span class="app-copy">
+          <strong>Stop Wasting Your Life</strong>
+          <span>Quiet, private Screen Time analytics for iPhone.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <footer>
+      <span>© 2026 Paweł Trybulski</span>
+      <a class="contact" href="mailto:ptrybulski@gmail.com">Get in touch</a>
+    </footer>
+  </main>
+</body>
+</html>
