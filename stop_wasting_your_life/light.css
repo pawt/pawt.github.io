@@ -1,0 +1,46 @@
+/* Light palette for the same layout and controls as the dark preview. */
+:root {
+  color-scheme: light;
+  --ink: #0f1319;
+  --muted: #303845;
+  --rule: #d7dfea;
+  --lime: #456e0c;
+  --lime-fill: #a3d900;
+  --cyan: #00b3cf;
+  --amber: #f5b100;
+}
+body { background: #f8fafd; color: var(--ink) }
+a:hover, strong, .hint { color: var(--ink) }
+:focus-visible { outline-color: #00707f }
+nav { color: var(--muted) }
+.fine { color: #4a5162 }
+.store {
+  color: var(--ink);
+  background: var(--lime-fill);
+  box-shadow: inset 0 0 0 1px #456e0c24, 0 6px 16px #456e0c12;
+}
+.store:hover { color: var(--ink); background: #b6ec15 }
+.visual::before {
+  background: radial-gradient(ellipse closest-side, #d6f691 0%, #e9f8caaa 55%, transparent 95%);
+}
+.waves { color: #77a900; opacity: .53 }
+.phone {
+  background: linear-gradient(120deg, #92999f, #25292f 15%, #353a40 82%, #93989c);
+  box-shadow: 0 0 0 1px #a5a9ae, 0 6px 12px #19213114, 0 26px 52px #19213126;
+}
+.band { background: #eff2f8 }
+.demo {
+  background: white;
+  border-color: #dde4ef;
+  box-shadow: 0 12px 36px #2636500a;
+}
+.bar i { background: var(--lime-fill) }
+.demo:has(#maps:checked) .bar i:nth-child(2),
+.demo:has(#phone:checked) .bar i:last-child { background: #dfe5ef }
+fieldset label { border-color: var(--rule) }
+.appearance {
+  color: var(--ink);
+  --menu-bg: #fff;
+  --menu-hover: #0f13190d;
+  --menu-shadow: #1b243322;
+}

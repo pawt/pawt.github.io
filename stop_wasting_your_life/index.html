@@ -1,78 +1,297 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stop Wasting Your Life — Support</title>
-<style>
-  :root {
-    --bg: #FFFFFF;
-    --text: #1A1A1A;
-    --text-secondary: #555555;
-    --accent: #1B9E77;
-    --border: #EAEAEA;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPhone Screen Time Tracker | Stop Wasting Your Life!</title>
+  <meta name="description" content="See which apps take up your time and decide where to cut back. Set a daily goal and exclude essential apps from your iPhone screen time reports. Free, no blocking.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#090a0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8fafd" media="(prefers-color-scheme: light)">
+  <meta name="apple-itunes-app" content="app-id=6787936058">
+  <link rel="canonical" href="https://pawt.github.io/stop_wasting_your_life/">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stop Wasting Your Life! · Screen time for iPhone">
+  <meta property="og:description" content="A simple, honest way to see where your time actually goes. See your top apps at a glance and decide where to cut back.">
+  <meta property="og:url" content="https://pawt.github.io/stop_wasting_your_life/">
+  <meta property="og:image" content="https://pawt.github.io/stop_wasting_your_life/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="light.css" id="light-theme" media="(prefers-color-scheme: light)">
+  <script>
+    // Apply the stored choice before the first paint. System mode uses live media queries.
+    const appearanceKey = 'swyl.website.appearance';
+    const lightTheme = document.getElementById('light-theme');
+    const systemLight = lightTheme.media;
+    let appearance = 'system';
+    try {
+      const saved = localStorage.getItem(appearanceKey);
+      if (saved === 'light' || saved === 'dark') appearance = saved;
+    } catch { /* Local storage may be unavailable in a private or local preview. */ }
+
+    function applyAppearance(mode) {
+      const lightMedia = mode === 'system' ? systemLight : mode === 'light' ? 'all' : 'not all';
+      document.querySelector('meta[name="color-scheme"]').content = mode === 'system' ? 'light dark' : mode;
+      lightTheme.media = lightMedia;
+      const [darkColor, lightColor] = document.querySelectorAll('meta[name="theme-color"]');
+      darkColor.media = mode === 'system' ? '(prefers-color-scheme: dark)' : mode === 'dark' ? 'all' : 'not all';
+      lightColor.media = lightMedia;
+      const dashboard = document.getElementById('light-dashboard');
+      if (dashboard) dashboard.media = lightMedia;
+    }
+    applyAppearance(appearance);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Stop Wasting Your Life!",
+    "url": "https://pawt.github.io/stop_wasting_your_life/",
+    "downloadUrl": "https://apps.apple.com/app/id6787936058",
+    "operatingSystem": "iOS 18.0 or later",
+    "availableOnDevice": "iPhone",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "A free iPhone screen time tracker that shows your most used apps and helps you work toward a daily goal. You can exclude apps from reports without blocking them or changing Apple’s Screen Time totals.",
+    "featureList": ["Daily usage by app", "Daily goals", "App exclusions", "7, 14 and 30-day trends", "Weekly recap"],
+    "author": {"@type": "Person", "name": "Paweł Trybulski"},
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-  }
-  h1 { font-size: 28px; margin-bottom: 8px; }
-  .tagline { color: var(--text-secondary); margin-bottom: 40px; }
-  h2 { font-size: 19px; margin: 36px 0 12px; }
-  p, li { color: var(--text-secondary); font-size: 15px; }
-  ul { padding-left: 22px; margin-top: 8px; }
-  li { margin-bottom: 8px; }
-  a { color: var(--accent); }
-  .card {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 20px;
-    margin: 12px 0;
-  }
-  .card h3 { font-size: 15px; margin-bottom: 6px; }
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); }
-</style>
+  </script>
 </head>
-<body>
-  <h1>⏳ Stop Wasting Your Life</h1>
-  <p class="tagline">A simple, honest way to see where your time actually goes.</p>
-
-  <h2>About the app</h2>
-  <p>Stop Wasting Your Life shows you how much time you spend on your phone — daily totals, per-app breakdowns, and 7/30-day trends — using Apple's built-in Screen Time data. No account, no ads, no subscription. Everything stays on your device.</p>
-
-  <h2>Frequently asked questions</h2>
-
-  <div class="card">
-    <h3>Why does the app ask for Screen Time permission?</h3>
-    <p>The app is built on Apple's Screen Time frameworks. It needs your one-time authorization to display your own usage data. Without it, there is nothing to show. You can revoke access at any time in <strong>Settings&nbsp;▸&nbsp;Screen&nbsp;Time</strong>.</p>
-  </div>
-
-  <div class="card">
-    <h3>Where does my data go?</h3>
-    <p>Nowhere. Your Screen Time data is rendered on-device by a sandboxed system extension and is never uploaded, stored elsewhere, or shared. The app makes no network requests. See the <a href="privacy.html">privacy policy</a>.</p>
-  </div>
-
-  <div class="card">
-    <h3>Can the app block apps or set limits for my kids?</h3>
-    <p>No. This is an analytics-only app for your own device. It doesn't block anything and it isn't a parental-control tool.</p>
-  </div>
-
-  <div class="card">
-    <h3>What are the tips in Settings?</h3>
-    <p>The app is free. Tips are optional one-time in-app purchases handled entirely by Apple — they don't unlock anything, they just support the developer.</p>
-  </div>
-
-  <h2>Contact</h2>
-  <p>Questions, bugs, or ideas? Email <a href="mailto:ptrybulski@gmail.com">ptrybulski@gmail.com</a> — I read everything.</p>
-
-  <footer>
-    <p><a href="privacy.html">Privacy Policy</a> · © 2026 Paweł Trybulski</p>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="42" height="42">Stop Wasting Your Life!</a>
+    <nav aria-label="Main">
+      <a href="#example">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#support">Support</a>
+      <div class="appearance" hidden>
+        <button id="appearance" type="button" aria-label="Appearance" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <g id="theme-light">
+                <circle cx="12" cy="12" r="5"/>
+                <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m-15.6 0 1.5-1.5M18.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <path id="theme-dark" d="M21.6 13.2A9.8 9.8 0 1 1 10.8 2.4a7.8 7.8 0 0 0 10.8 10.8Z"/>
+              <path id="theme-system" fill-rule="evenodd" d="M12 0l3.5 3.5h5v5L24 12l-3.5 3.5v5h-5L12 24l-3.5-3.5h-5v-5L0 12l3.5-3.5v-5h5ZM12 5.5v13a6.5 6.5 0 0 0 0-13Z"/>
+            </defs>
+            <use href="#theme-system"/>
+          </svg>
+        </button>
+        <div id="theme-menu" role="menu" aria-label="Appearance" hidden>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" value="light">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#theme-light"/></svg>Light theme
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" value="dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#theme-dark"/></svg>Dark theme
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="true" tabindex="-1" value="system">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#theme-system"/></svg>Device default
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="intro">
+        <p class="eyebrow"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Screen time tracker for iPhone</p>
+        <h1 id="headline">A simple, honest way to see where <em>your time actually goes.</em></h1>
+        <p class="lead">See your most-used apps at a glance and decide where to cut back. Leave essentials like Maps out of your daily goal. Nothing gets blocked.</p>
+        <a class="store" href="https://apps.apple.com/app/id6787936058">Download on the App Store <span aria-hidden="true">↗</span></a>
+        <p class="fine">Free · iOS 18+ · No ads or subscription</p>
+      </div>
+      <div class="visual">
+        <svg class="waves" viewBox="0 0 760 640" fill="none" stroke="currentColor" aria-hidden="true">
+          <defs><path id="curve" d="M-20 435 C185 435 118 130 323 163 S516 602 790 168"/></defs>
+          <g stroke-width="1.2">
+            <use href="#curve"/>
+            <use href="#curve" transform="rotate(-4 380 320)"/>
+            <use href="#curve" transform="rotate(-8 380 320)"/>
+            <use href="#curve" transform="rotate(-12 380 320)"/>
+            <use href="#curve" transform="rotate(-16 380 320)"/>
+            <use href="#curve" transform="rotate(-20 380 320)"/>
+            <use href="#curve" transform="rotate(-24 380 320)"/>
+            <use href="#curve" transform="rotate(-28 380 320)"/>
+            <use href="#curve" transform="rotate(-32 380 320)"/>
+            <use href="#curve" transform="rotate(-36 380 320)"/>
+            <use href="#curve" transform="rotate(-40 380 320)"/>
+            <use href="#curve" transform="rotate(-44 380 320)"/>
+            <use href="#curve" transform="rotate(-48 380 320)"/>
+          </g>
+        </svg>
+        <div class="phone">
+          <picture>
+            <source id="light-dashboard" media="(prefers-color-scheme: light)" srcset="today-light.webp">
+            <img src="today.webp" width="708" height="1538" alt="Today in Stop Wasting Your Life! showing 2 hours 45 minutes, the last seven days and the most used apps.">
+          </picture>
+        </div>
+      </div>
+    </section>
+    <section id="example" class="band">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Focus on the habits you want to change.</h2>
+          <p>You can exclude essential apps like Phone, Maps and Calendar from your screen time reports.</p>
+          <p>Want to spend less time scrolling? On this three-hour day, you spent an hour getting directions and 30 minutes on calls. That leaves 90 minutes on social media.</p>
+          <p class="hint" hidden>Select Maps and Phone to leave them out of the total.</p>
+        </div>
+        <form class="demo" hidden autocomplete="off">
+          <div class="readout"><label for="total">Sample day</label><output id="total" for="maps phone">3h 00m</output></div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <fieldset>
+            <legend>Exclude from totals</legend>
+            <label><span class="dot"></span>Maps <span class="time">1h 00m</span><input id="maps" type="checkbox" value="60"></label>
+            <label><span class="dot"></span>Phone <span class="time">30m</span><input id="phone" type="checkbox" value="30"></label>
+          </fieldset>
+          <p class="fine">Your total in iPhone Settings stays at 3h.</p>
+        </form>
+        <noscript><p>In the app, go to <strong>Settings → Exclude from totals</strong>, choose Maps and tap <strong>Save</strong>.</p></noscript>
+      </div>
+    </section>
+    <section id="faq" class="wrap split">
+      <div>
+        <h2>Frequently asked questions</h2>
+        <h3 class="eyebrow">About the app</h3>
+        <p>Stop Wasting Your Life! shows your daily screen time by app. Choose which apps to leave out, then explore 7-, 14- and 30-day trends. Nothing gets blocked. All features are free.</p>
+        <p><a href="https://apps.apple.com/app/id6787936058">Get Stop Wasting Your Life! on the App Store</a></p>
+      </div>
+      <div class="questions">
+        <details open>
+          <summary>How can I see which apps took the most time?</summary>
+          <p>Open <strong>Today</strong> for your daily total and top apps. In <strong>Trends</strong>, compare 7, 14 or 30 days. Tap a day to see its top apps, pickups and notifications, or open the weekly recap to see what changed.</p>
+        </details>
+        <details>
+          <summary>How do I exclude apps from my screen time totals?</summary>
+          <p>In Stop Wasting Your Life!, go to <strong>Settings → Exclude from totals</strong>. Select the apps or categories you want to leave out and tap <strong>Save</strong>. You can also open the picker using the filter button on <strong>Today</strong>. To include an app again, deselect it and save.</p>
+          <a class="picker" href="exclude-apps.webp" aria-label="Open the full-size Exclude from totals screenshot">
+            <img src="exclude-apps.webp" loading="lazy" width="708" height="1538" alt="Exclude from totals with Phone, Calculator and Contacts selected and Save in the upper right.">
+          </a>
+        </details>
+        <details>
+          <summary>Can I exclude navigation and work apps?</summary>
+          <p>Yes. For example, you can leave Maps, Mail and Calendar out of your totals so that a long drive or a busy workday won’t count toward your daily goal.</p>
+        </details>
+        <details>
+          <summary>Why does my total differ from Screen Time in iPhone Settings?</summary>
+          <p>Your exclusions apply only to reports in Stop Wasting Your Life! Your iPhone keeps its own Screen Time history. Excluding an app here never blocks it or changes the number shown in iPhone Settings.</p>
+        </details>
+        <details>
+          <summary>Can I track screen time without blocking apps?</summary>
+          <p>Yes. The app shows how you use your own iPhone. A daily goal gives you a point of comparison. You can still open every app, even after you reach your goal. There are no parental controls.</p>
+        </details>
+        <details>
+          <summary>Why does the app need Screen Time permission?</summary>
+          <p>Apple requires your permission to display your usage reports. You can revoke access in your iPhone’s <strong>Settings → Screen Time</strong>. Without access, the app can’t show your reports.</p>
+        </details>
+        <details>
+          <summary>Where does my data go?</summary>
+          <p>Your Screen Time reports stay on your iPhone. The app sends anonymous product analytics to PostHog, such as which tabs you open. These events never include which apps you use or how long you spend in them. Read our <a href="https://pawt.github.io/stop_wasting_your_life/privacy.html">privacy policy</a>.</p>
+        </details>
+        <details>
+          <summary>Is Stop Wasting Your Life! free without a subscription?</summary>
+          <p>Yes. All features are free, with no account, ads or subscription. Optional one-time tips in Settings support development. Apple handles those purchases.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap" id="support">
+    <div><h2>Need help?</h2><a href="mailto:ptrybulski@gmail.com">ptrybulski@gmail.com</a></div>
+    <div><a href="https://pawt.github.io/stop_wasting_your_life/privacy.html">Privacy policy</a><p class="fine">© 2026 Paweł Trybulski</p></div>
   </footer>
+  <script>
+    const trigger = document.getElementById('appearance');
+    const menu = document.getElementById('theme-menu');
+    const picker = trigger.parentElement;
+    const modes = Array.from(menu.querySelectorAll('button'));
+
+    function renderAppearance() {
+      applyAppearance(appearance);
+      for (const item of modes) {
+        item.setAttribute('aria-checked', String(item.value === appearance));
+        if (item.value === appearance) {
+          trigger.title = 'Appearance: ' + item.textContent.trim();
+          trigger.setAttribute('aria-label', trigger.title);
+          trigger.querySelector('use').setAttribute('href', '#theme-' + appearance);
+        }
+      }
+    }
+
+    function openMenu(item) {
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      item.focus({ preventScroll: true });
+    }
+
+    function closeMenu(restoreFocus = false) {
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus({ preventScroll: true });
+    }
+
+    trigger.addEventListener('click', () => {
+      if (menu.hidden) openMenu(modes.find(item => item.value === appearance));
+      else closeMenu(true);
+    });
+    trigger.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        openMenu(event.key === 'ArrowDown' ? modes[0] : modes[modes.length - 1]);
+      }
+    });
+    menu.addEventListener('keydown', event => {
+      const current = modes.indexOf(document.activeElement);
+      const last = modes.length - 1;
+      switch (event.key) {
+        case 'Tab': closeMenu(true); return;
+        case 'Escape': closeMenu(true); break;
+        case 'Home': modes[0].focus(); break;
+        case 'End': modes[last].focus(); break;
+        case 'ArrowDown': modes[current === last ? 0 : current + 1].focus(); break;
+        case 'ArrowUp': modes[current <= 0 ? last : current - 1].focus(); break;
+        default: return;
+      }
+      event.preventDefault();
+    });
+    for (const item of modes) {
+      item.addEventListener('click', () => {
+        appearance = item.value;
+        renderAppearance();
+        closeMenu(true);
+        try {
+          if (appearance === 'system') localStorage.removeItem(appearanceKey);
+          else localStorage.setItem(appearanceKey, appearance);
+        } catch { /* The selected mode still works for the current page. */ }
+      });
+    }
+    document.addEventListener('pointerdown', event => {
+      if (!menu.hidden && !picker.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('focusin', event => {
+      if (!menu.hidden && !picker.contains(event.target)) closeMenu();
+    });
+    renderAppearance();
+    picker.hidden = false;
+  </script>
+  <script>
+    const demo = document.querySelector('.demo');
+    const choices = demo.querySelectorAll('input');
+    const total = demo.querySelector('output');
+    function updateTotal() {
+      let minutes = 180;
+      for (const choice of choices) {
+        if (choice.checked) minutes -= Number(choice.value);
+      }
+      total.value = Math.floor(minutes / 60) + 'h ' + String(minutes % 60).padStart(2, '0') + 'm';
+    }
+    demo.addEventListener('change', updateTotal);
+    window.addEventListener('pageshow', updateTotal);
+    updateTotal();
+    demo.hidden = false;
+    document.querySelector(".hint").hidden = false;
+  </script>
 </body>
 </html>
